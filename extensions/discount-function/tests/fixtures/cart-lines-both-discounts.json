@@ -7,19 +7,30 @@
         "lines": [
           {
             "id": "gid://shopify/CartLine/0",
+            "quantity": 1,
             "cost": {
               "subtotalAmount": {
                 "amount": "6.0"
+              }
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/1"
               }
             }
           }
         ]
       },
       "discount": {
-        "discountClasses": ["PRODUCT", "ORDER", "SHIPPING"]
+        "discountClasses": [
+          "PRODUCT",
+          "ORDER",
+          "SHIPPING"
+        ],
+        "metafield": null
       }
     },
-    "inputBytes": 126,
     "output": {
       "operations": [
         {
@@ -36,7 +47,7 @@
                 ],
                 "value": {
                   "percentage": {
-                    "value": 10.0
+                    "value": 10
                   }
                 }
               }
@@ -48,7 +59,7 @@
           "productDiscountsAdd": {
             "candidates": [
               {
-                "message": "20% OFF PRODUCT",
+                "message": "10% OFF PRODUCT",
                 "targets": [
                   {
                     "cartLine": {
@@ -58,7 +69,7 @@
                 ],
                 "value": {
                   "percentage": {
-                    "value": 20.0
+                    "value": 10
                   }
                 }
               }

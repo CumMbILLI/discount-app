@@ -7,16 +7,26 @@
         "lines": [
           {
             "id": "gid://shopify/CartLine/0",
+            "quantity": 1,
             "cost": {
               "subtotalAmount": {
                 "amount": "100.0"
+              }
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/1"
               }
             }
           }
         ]
       },
       "discount": {
-        "discountClasses": ["PRODUCT"]
+        "discountClasses": [
+          "PRODUCT"
+        ],
+        "metafield": null
       }
     },
     "output": {
@@ -25,7 +35,7 @@
           "productDiscountsAdd": {
             "candidates": [
               {
-                "message": "20% OFF PRODUCT",
+                "message": "10% OFF PRODUCT",
                 "targets": [
                   {
                     "cartLine": {
@@ -35,7 +45,7 @@
                 ],
                 "value": {
                   "percentage": {
-                    "value": 20.0
+                    "value": 10
                   }
                 }
               }

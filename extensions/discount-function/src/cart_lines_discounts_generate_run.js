@@ -10,6 +10,40 @@ import {
   * @typedef {import("../generated/api").CartLinesDiscountsGenerateRunResult} CartLinesDiscountsGenerateRunResult
   */
 
+const DEFAULT_SETTINGS = {
+  maxPercentage: 50,
+  stepPercentage: 10,
+  excludedProductIds: [],
+};
+
+/**
+ * @param {RunInput} input
+ * @returns {typeof DEFAULT_SETTINGS}
+ */
+function readSettings(input) {
+  const raw = input.discount.metafield?.value;
+  if (!raw) {
+    return DEFAULT_SETTINGS;
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (error) {
+    return DEFAULT_SETTINGS;
+  }
+
+  return {
+    maxPercentage: Number(parsed.maxPercentage ?? DEFAULT_SETTINGS.maxPercentage),
+    stepPercentage: Number(
+      parsed.stepPercentage ?? DEFAULT_SETTINGS.stepPercentage,
+    ),
+    excludedProductIds: Array.isArray(parsed.excludedProductIds)
+      ? parsed.excludedProductIds
+      : [],
+  };
+}
+
 /**
   * @param {RunInput} input
   * @returns {CartLinesDiscountsGenerateRunResult}
@@ -31,12 +65,38 @@ export function cartLinesDiscountsGenerateRun(input) {
     return {operations: []};
   }
 
-  const maxCartLine = input.cart.lines.reduce((maxLine, line) => {
-    if (line.cost.subtotalAmount.amount > maxLine.cost.subtotalAmount.amount) {
+  const settings = readSettings(input);
+  const excludedProductIds = new Set(settings.excludedProductIds);
+
+  const isEligible = (line) => {
+    const productId = line.merchandise?.product?.id;
+    return !productId || !excludedProductIds.has(productId);
+  };
+
+  const eligibleLines = input.cart.lines.filter(isEligible);
+  if (!eligibleLines.length) {
+    return {operations: []};
+  }
+
+  const totalItems = eligibleLines.reduce((sum, line) => sum + line.quantity, 0);
+  const percentage = Math.min(
+    totalItems * settings.stepPercentage,
+    settings.maxPercentage,
+  );
+
+  if (percentage <= 0) {
+    return {operations: []};
+  }
+
+  const maxCartLine = eligibleLines.reduce((maxLine, line) => {
+    if (
+      Number(line.cost.subtotalAmount.amount) >
+      Number(maxLine.cost.subtotalAmount.amount)
+    ) {
       return line;
     }
     return maxLine;
-  }, input.cart.lines[0]);
+  }, eligibleLines[0]);
 
   const operations = [];
 
@@ -45,17 +105,19 @@ export function cartLinesDiscountsGenerateRun(input) {
       orderDiscountsAdd: {
         candidates: [
           {
-            message: '10% OFF ORDER',
+            message: `${percentage}% OFF ORDER`,
             targets: [
               {
                 orderSubtotal: {
-                  excludedCartLineIds: [],
+                  excludedCartLineIds: input.cart.lines
+                    .filter((line) => !isEligible(line))
+                    .map((line) => line.id),
                 },
               },
             ],
             value: {
               percentage: {
-                value: 10,
+                value: percentage,
               },
             },
           },
@@ -70,7 +132,7 @@ export function cartLinesDiscountsGenerateRun(input) {
       productDiscountsAdd: {
         candidates: [
           {
-            message: '20% OFF PRODUCT',
+            message: `${percentage}% OFF PRODUCT`,
             targets: [
               {
                 cartLine: {
@@ -80,7 +142,7 @@ export function cartLinesDiscountsGenerateRun(input) {
             ],
             value: {
               percentage: {
-                value: 20,
+                value: percentage,
               },
             },
           },
