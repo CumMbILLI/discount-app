@@ -1,0 +1,153 @@
+{%- liquid
+  assign duration_minutes = block.settings.duration_minutes | default: 15
+  assign warning_seconds = block.settings.warning_seconds | default: 60
+-%}
+
+{{ 'cart-drawer-timer.css' | asset_url | stylesheet_tag }}
+
+<cart-drawer-timer
+  item-count="{{ cart.item_count }}"
+  duration-minutes="{{ duration_minutes }}"
+  warning-seconds="{{ warning_seconds }}"
+  clear-cart="{{ block.settings.clear_cart }}"
+  container-selector="{{ block.settings.container_selector | escape }}"
+  position="{{ block.settings.position }}"
+  refresh-sections="{{ block.settings.refresh_sections | escape }}"
+  reload-fallback="{{ block.settings.reload_fallback }}"
+  design-mode="{{ request.design_mode }}"
+>
+  <template>
+    <div
+      class="cart-drawer-timer"
+      style="
+        --cart-drawer-timer-background: {{ block.settings.background_color }};
+        --cart-drawer-timer-foreground: {{ block.settings.text_color }};
+        --cart-drawer-timer-warning: {{ block.settings.warning_color }};
+      "
+      role="status"
+      aria-live="polite"
+    >
+      <div class="cart-drawer-timer__running">
+        <span class="cart-drawer-timer__label">{{ block.settings.label | escape }}</span>
+        <span class="cart-drawer-timer__time" data-cart-drawer-timer-time>--:--</span>
+      </div>
+      <div class="cart-drawer-timer__expired" hidden>
+        {{ block.settings.expired_message | escape }}
+      </div>
+    </div>
+  </template>
+</cart-drawer-timer>
+
+<script src="{{ 'cart-drawer-timer.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Cart drawer timer",
+  "target": "body",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Adds a countdown banner inside the theme's cart drawer while the cart has items. When it reaches zero the cart is emptied; the buyer stays on the current page."
+    },
+    {
+      "type": "range",
+      "id": "duration_minutes",
+      "label": "Countdown duration",
+      "unit": "min",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "warning_seconds",
+      "label": "Warning threshold",
+      "info": "The banner switches to the warning colour below this many seconds remaining.",
+      "unit": "sec",
+      "min": 0,
+      "max": 600,
+      "step": 10,
+      "default": 60
+    },
+    {
+      "type": "checkbox",
+      "id": "clear_cart",
+      "label": "Empty the cart when the timer runs out",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Your cart is reserved for"
+    },
+    {
+      "type": "text",
+      "id": "expired_message",
+      "label": "Expired message",
+      "default": "Time's up — your cart has been emptied."
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position in the drawer",
+      "default": "top",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "bottom", "label": "Bottom" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "warning_color",
+      "label": "Warning",
+      "default": "#d72c0d"
+    },
+    {
+      "type": "header",
+      "content": "Theme compatibility"
+    },
+    {
+      "type": "text",
+      "id": "container_selector",
+      "label": "Cart drawer selector",
+      "info": "CSS selector of the element the banner is placed in. Leave blank to detect common cart drawers (Dawn and most Online Store 2.0 themes)."
+    },
+    {
+      "type": "text",
+      "id": "refresh_sections",
+      "label": "Sections to re-render after emptying",
+      "info": "Comma-separated section-id:selector pairs, up to 5. The defaults match Dawn.",
+      "default": "cart-drawer:#CartDrawer,cart-icon-bubble:#cart-icon-bubble"
+    },
+    {
+      "type": "checkbox",
+      "id": "reload_fallback",
+      "label": "Reload the page if the drawer can't be refreshed",
+      "info": "Used only when none of the sections above are found on the page.",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

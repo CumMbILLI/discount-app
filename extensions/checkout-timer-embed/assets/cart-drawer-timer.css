@@ -1,0 +1,42 @@
+.cart-drawer-timer {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--cart-drawer-timer-background, #1a1a1a);
+  color: var(--cart-drawer-timer-foreground, #ffffff);
+  font-size: 18px;
+  line-height: 130%;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.cart-drawer-timer[hidden],
+.cart-drawer-timer [hidden] {
+  display: none;
+}
+
+.cart-drawer-timer--warning,
+.cart-drawer-timer--expired {
+  background: var(--cart-drawer-timer-warning, #d72c0d);
+}
+
+.cart-drawer-timer__running {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.cart-drawer-timer__time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.15em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-drawer-timer {
+    transition: none;
+  }
+}

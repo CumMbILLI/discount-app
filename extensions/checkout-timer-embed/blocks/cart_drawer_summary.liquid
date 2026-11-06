@@ -1,0 +1,125 @@
+{{ 'cart-drawer-summary.css' | asset_url | stylesheet_tag }}
+
+<cart-drawer-summary
+  item-count="{{ cart.item_count }}"
+  original-total="{{ cart.original_total_price }}"
+  total-discount="{{ cart.total_discount }}"
+  total="{{ cart.total_price }}"
+  currency="{{ cart.currency.iso_code }}"
+  locale="{{ request.locale.iso_code }}"
+  hide-without-discount="{{ block.settings.hide_without_discount }}"
+  container-selector="{{ block.settings.container_selector | escape }}"
+  position="{{ block.settings.position }}"
+  design-mode="{{ request.design_mode }}"
+>
+  <template>
+    <div
+      class="cart-drawer-summary"
+      style="
+        --cart-drawer-summary-background: {{ block.settings.background_color }};
+        --cart-drawer-summary-foreground: {{ block.settings.text_color }};
+        --cart-drawer-summary-discount: {{ block.settings.discount_color }};
+      "
+      aria-live="polite"
+    >
+      <div class="cart-drawer-summary__row">
+        <span>{{ block.settings.price_label | escape }}</span>
+        <span data-cart-drawer-summary-price></span>
+      </div>
+      <div class="cart-drawer-summary__row cart-drawer-summary__row--discount">
+        <span>{{ block.settings.discount_label | escape }}</span>
+        <span data-cart-drawer-summary-discount></span>
+      </div>
+      <div class="cart-drawer-summary__row cart-drawer-summary__row--total">
+        <span>{{ block.settings.total_label | escape }}</span>
+        <span data-cart-drawer-summary-total></span>
+      </div>
+    </div>
+  </template>
+</cart-drawer-summary>
+
+<script src="{{ 'cart-drawer-summary.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Cart drawer discount",
+  "target": "body",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the cart price, the discount and the total after discount inside the theme's cart drawer, next to the cart drawer timer. Amounts come from the cart, so automatic discounts from the app's discount function are included exactly as at checkout."
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_without_discount",
+      "label": "Hide when no discount applies",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "price_label",
+      "label": "Price label",
+      "default": "Price"
+    },
+    {
+      "type": "text",
+      "id": "discount_label",
+      "label": "Discount label",
+      "default": "Discount"
+    },
+    {
+      "type": "text",
+      "id": "total_label",
+      "label": "Total label",
+      "default": "Total"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position in the drawer",
+      "info": "With Top, the block goes right below the cart drawer timer when it is enabled.",
+      "default": "top",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "bottom", "label": "Bottom" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "discount_color",
+      "label": "Discount",
+      "default": "#2e7d32"
+    },
+    {
+      "type": "header",
+      "content": "Theme compatibility"
+    },
+    {
+      "type": "text",
+      "id": "container_selector",
+      "label": "Cart drawer selector",
+      "info": "CSS selector of the element the block is placed in. Leave blank to detect common cart drawers (Dawn and most Online Store 2.0 themes)."
+    }
+  ]
+}
+{% endschema %}
