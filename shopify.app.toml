@@ -17,7 +17,7 @@ embedded_app_direct_api_access = true
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "write_products,write_discounts"
+scopes = "write_products,write_discounts,write_cart_transforms,write_validations"
 
 [auth]
 redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]
@@ -46,6 +46,37 @@ type = "metaobject_reference<$app:faq>"
 
   [product.metafields.app.faq.access]
   admin = "merchant_read_write"
+
+[product.metafields.app.bundle_items]
+name = "Bundle items"
+description = "Variants sold together with this product as a bundle"
+type = "list.variant_reference"
+
+  [product.metafields.app.bundle_items.access]
+  admin = "merchant_read_write"
+
+# Build Your Box: set on the box product (price 0, no inventory tracking).
+[product.metafields.app.box_collection]
+name = "Box: collection"
+description = "Products the buyer can choose from"
+type = "collection_reference"
+access.admin = "merchant_read_write"
+
+[product.metafields.app.box_size]
+name = "Box: size"
+description = "How many items make a complete box"
+type = "number_integer"
+validations.min = 1
+validations.max = 50
+access.admin = "merchant_read_write"
+
+[product.metafields.app.box_discount]
+name = "Box: discount (%)"
+description = "Discount applied to a complete box"
+type = "number_integer"
+validations.min = 0
+validations.max = 100
+access.admin = "merchant_read_write"
 
 [sidekick]
 extensions_summary = "Read FAQ entries stored in the app"

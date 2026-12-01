@@ -1,0 +1,22 @@
+{
+  "name": "Build your box settings",
+  "heading": "Build your box",
+  "loading": "Loading box settings",
+  "help": "Turn this product into a box: buyers pick items from the collection on its product page, and a complete box is sold as one bundle. Set this product's price to 0 and don't track its inventory.",
+  "collection": "Items to choose from",
+  "noCollection": "No collection selected",
+  "chooseCollection": "Choose collection",
+  "changeCollection": "Change",
+  "size": "Box size",
+  "sizeDetails": "How many items make a complete box (1–50).",
+  "sizeError": "Enter a number from 1 to 50.",
+  "discount": "Box discount",
+  "discountDetails": "Applied to the whole box once it's complete.",
+  "discountError": "Enter a number from 0 to 100.",
+  "save": "Save",
+  "remove": "Remove box settings",
+  "saved": "Box settings saved.",
+  "removed": "Box settings removed. This product is no longer a box.",
+  "summary": "{{size}} items from {{collection}}, {{discount}}% off",
+  "notConfigured": "Not a box yet"
+}

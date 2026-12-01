@@ -1,0 +1,103 @@
+{
+  "payload": {
+    "export": "cart-transform-run",
+    "target": "cart.transform.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "quantity": 1,
+            "boxId": {
+              "value": "box-c"
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/900",
+              "product": {
+                "bundleItems": null,
+                "boxSize": {
+                  "jsonValue": 3
+                },
+                "boxDiscount": {
+                  "jsonValue": 20
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "quantity": 1,
+            "boxId": {
+              "value": "box-c"
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/501",
+              "product": {
+                "bundleItems": null,
+                "boxSize": null,
+                "boxDiscount": null
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "quantity": 2,
+            "boxId": {
+              "value": "box-d"
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/900",
+              "product": {
+                "bundleItems": null,
+                "boxSize": {
+                  "jsonValue": 1
+                },
+                "boxDiscount": {
+                  "jsonValue": 20
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/4",
+            "quantity": 1,
+            "boxId": {
+              "value": "box-d"
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/501",
+              "product": {
+                "bundleItems": null,
+                "boxSize": null,
+                "boxDiscount": null
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/5",
+            "quantity": 1,
+            "boxId": {
+              "value": "box-e"
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/502",
+              "product": {
+                "bundleItems": null,
+                "boxSize": null,
+                "boxDiscount": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": []
+    }
+  }
+}

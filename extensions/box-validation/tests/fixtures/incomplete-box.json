@@ -1,0 +1,56 @@
+{
+  "payload": {
+    "export": "cart-validations-generate-run",
+    "target": "cart.validations.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "quantity": 1,
+            "boxId": {
+              "value": "a"
+            },
+            "boxComplete": null,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "title": "Snack box",
+                "boxSize": {
+                  "jsonValue": 3
+                }
+              }
+            }
+          },
+          {
+            "quantity": 1,
+            "boxId": {
+              "value": "a"
+            },
+            "boxComplete": null,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "title": "Item",
+                "boxSize": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "validationAdd": {
+            "errors": [
+              {
+                "message": "\"Snack box\" needs 3 items but has 1. Add the missing items or remove the box from your cart.",
+                "target": "$.cart"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

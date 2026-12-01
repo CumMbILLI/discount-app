@@ -1,0 +1,28 @@
+query CartTransformRunInput {
+  cart {
+    lines {
+      id
+      quantity
+      boxId: attribute(key: "_box_id") {
+        value
+      }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          product {
+            bundleItems: metafield(namespace: "$app", key: "bundle_items") {
+              jsonValue
+            }
+            boxSize: metafield(namespace: "$app", key: "box_size") {
+              jsonValue
+            }
+            boxDiscount: metafield(namespace: "$app", key: "box_discount") {
+              jsonValue
+            }
+          }
+        }
+      }
+    }
+  }
+}

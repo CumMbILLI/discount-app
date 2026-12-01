@@ -1,0 +1,116 @@
+{
+  "payload": {
+    "export": "cart-transform-run",
+    "target": "cart.transform.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "quantity": 1,
+            "boxId": {
+              "value": "box-a"
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/900",
+              "product": {
+                "bundleItems": null,
+                "boxSize": {
+                  "jsonValue": 3
+                },
+                "boxDiscount": {
+                  "jsonValue": 20
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "quantity": 2,
+            "boxId": {
+              "value": "box-a"
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/501",
+              "product": {
+                "bundleItems": null,
+                "boxSize": null,
+                "boxDiscount": null
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "quantity": 1,
+            "boxId": {
+              "value": "box-a"
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/502",
+              "product": {
+                "bundleItems": null,
+                "boxSize": null,
+                "boxDiscount": null
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/4",
+            "quantity": 1,
+            "boxId": null,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/300",
+              "product": {
+                "bundleItems": null,
+                "boxSize": null,
+                "boxDiscount": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "linesMerge": {
+            "parentVariantId": "gid://shopify/ProductVariant/900",
+            "cartLines": [
+              {
+                "cartLineId": "gid://shopify/CartLine/1",
+                "quantity": 1
+              },
+              {
+                "cartLineId": "gid://shopify/CartLine/2",
+                "quantity": 2
+              },
+              {
+                "cartLineId": "gid://shopify/CartLine/3",
+                "quantity": 1
+              }
+            ],
+            "price": {
+              "percentageDecrease": {
+                "value": 20
+              }
+            },
+            "attributes": [
+              {
+                "key": "_box_id",
+                "value": "box-a"
+              },
+              {
+                "key": "_box_complete",
+                "value": "true"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

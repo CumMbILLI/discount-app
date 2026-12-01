@@ -1,0 +1,117 @@
+{
+  "payload": {
+    "export": "cart-validations-generate-run",
+    "target": "cart.validations.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "quantity": 1,
+            "boxId": null,
+            "boxComplete": null,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "title": "Item",
+                "boxSize": null
+              }
+            }
+          },
+          {
+            "quantity": 1,
+            "boxId": null,
+            "boxComplete": null,
+            "merchandise": {
+              "__typename": "CustomProduct"
+            }
+          },
+          {
+            "quantity": 1,
+            "boxId": {
+              "value": "a"
+            },
+            "boxComplete": null,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "title": "Snack box",
+                "boxSize": {
+                  "jsonValue": 3
+                }
+              }
+            }
+          },
+          {
+            "quantity": 2,
+            "boxId": {
+              "value": "a"
+            },
+            "boxComplete": null,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "title": "Item",
+                "boxSize": null
+              }
+            }
+          },
+          {
+            "quantity": 1,
+            "boxId": {
+              "value": "a"
+            },
+            "boxComplete": null,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "title": "Item",
+                "boxSize": null
+              }
+            }
+          },
+          {
+            "quantity": 1,
+            "boxId": {
+              "value": "b"
+            },
+            "boxComplete": {
+              "value": "true"
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "title": "Snack box",
+                "boxSize": {
+                  "jsonValue": 3
+                }
+              }
+            }
+          },
+          {
+            "quantity": 1,
+            "boxId": {
+              "value": "c"
+            },
+            "boxComplete": null,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "title": "Item",
+                "boxSize": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "validationAdd": {
+            "errors": []
+          }
+        }
+      ]
+    }
+  }
+}

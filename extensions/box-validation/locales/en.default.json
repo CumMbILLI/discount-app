@@ -1,0 +1,4 @@
+{
+  "name": "Build your box validation",
+  "description": "Blocks checkout while a Build your box box is incomplete"
+}

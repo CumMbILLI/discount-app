@@ -1,0 +1,24 @@
+query CartValidationsGenerateRunInput {
+  cart {
+    lines {
+      quantity
+      boxId: attribute(key: "_box_id") {
+        value
+      }
+      boxComplete: attribute(key: "_box_complete") {
+        value
+      }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          product {
+            title
+            boxSize: metafield(namespace: "$app", key: "box_size") {
+              jsonValue
+            }
+          }
+        }
+      }
+    }
+  }
+}

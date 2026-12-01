@@ -1,0 +1,77 @@
+{
+  "payload": {
+    "export": "cart-transform-run",
+    "target": "cart.transform.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "quantity": 1,
+            "boxId": {
+              "value": "box-b"
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/900",
+              "product": {
+                "bundleItems": null,
+                "boxSize": {
+                  "jsonValue": 1
+                },
+                "boxDiscount": {
+                  "jsonValue": 0
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "quantity": 1,
+            "boxId": {
+              "value": "box-b"
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/501",
+              "product": {
+                "bundleItems": null,
+                "boxSize": null,
+                "boxDiscount": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "linesMerge": {
+            "parentVariantId": "gid://shopify/ProductVariant/900",
+            "cartLines": [
+              {
+                "cartLineId": "gid://shopify/CartLine/1",
+                "quantity": 1
+              },
+              {
+                "cartLineId": "gid://shopify/CartLine/2",
+                "quantity": 1
+              }
+            ],
+            "attributes": [
+              {
+                "key": "_box_id",
+                "value": "box-b"
+              },
+              {
+                "key": "_box_complete",
+                "value": "true"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

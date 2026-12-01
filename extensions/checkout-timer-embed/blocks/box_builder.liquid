@@ -1,0 +1,134 @@
+{%- liquid
+  assign box = product.metafields['$app']
+  assign box_collection = box.box_collection.value
+  assign box_size = box.box_size.value | default: 0
+  assign box_discount = box.box_discount.value | default: 0
+  assign box_variant = product.selected_or_first_available_variant
+-%}
+
+{%- if box_collection != blank and box_size > 0 and box_variant -%}
+  <box-builder
+    class="box-builder"
+    size="{{ box_size }}"
+    discount="{{ box_discount }}"
+    box-variant-id="{{ box_variant.id }}"
+    currency="{{ cart.currency.iso_code }}"
+    locale="{{ request.locale.iso_code }}"
+    cart-url="{{ routes.cart_url }}"
+    status-text="{{ block.settings.status_text | escape }}"
+    total-text="{{ block.settings.total_text | escape }}"
+    design-mode="{{ request.design_mode }}"
+    {{ block.shopify_attributes }}
+  >
+    {%- if block.settings.heading != blank -%}
+      <h2 class="box-builder__heading">{{ block.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <p class="box-builder__status" data-box-status aria-live="polite"></p>
+
+    <ul class="box-builder__grid" role="list">
+      {%- for item in box_collection.products limit: 50 -%}
+        {%- if item.id == product.id or item.available == false -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- assign variant = item.selected_or_first_available_variant -%}
+        <li class="box-builder__item" data-box-item>
+          {%- if item.featured_image -%}
+            {{
+              item.featured_image
+              | image_url: width: 400
+              | image_tag: loading: 'lazy', class: 'box-builder__image', alt: item.title, widths: '200, 400'
+            }}
+          {%- endif -%}
+          <p class="box-builder__title">{{ item.title | escape }}</p>
+
+          {%- if item.has_only_default_variant -%}
+            <input type="hidden" data-box-variant value="{{ variant.id }}" data-price="{{ variant.price }}">
+          {%- else -%}
+            <select class="box-builder__variant" data-box-variant aria-label="{{ item.title | escape }}">
+              {%- for option in item.variants -%}
+                {%- if option.available -%}
+                  <option
+                    value="{{ option.id }}"
+                    data-price="{{ option.price }}"
+                    {% if option.id == variant.id %}
+                      selected
+                    {% endif %}
+                  >
+                    {{ option.title | escape }}
+                  </option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+          {%- endif -%}
+
+          <p class="box-builder__price" data-box-price>{{ variant.price | money }}</p>
+
+          <div class="box-builder__stepper">
+            <button type="button" class="box-builder__step" data-box-decrease aria-label="− {{ item.title | escape }}">
+              −
+            </button>
+            <output class="box-builder__quantity" data-box-quantity>0</output>
+            <button type="button" class="box-builder__step" data-box-increase aria-label="+ {{ item.title | escape }}">
+              +
+            </button>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    <p class="box-builder__total" data-box-total aria-live="polite"></p>
+
+    <button type="button" class="button button--primary box-builder__submit" data-box-submit disabled>
+      {{ block.settings.button_label | escape }}
+    </button>
+    <p class="box-builder__error" data-box-error role="alert" hidden></p>
+  </box-builder>
+{%- elsif request.design_mode -%}
+  <p class="box-builder__notice" {{ block.shopify_attributes }}>
+    Build your box: fill in the "Box: collection" and "Box: size" metafields of this product.
+  </p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Build your box",
+  "target": "section",
+  "javascript": "box-builder.js",
+  "stylesheet": "box-builder.css",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Lets buyers pick items from the collection set in this product's \"Box: collection\" metafield. A complete box is merged into one bundle with the \"Box: discount (%)\" applied."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Build your box"
+    },
+    {
+      "type": "text",
+      "id": "status_text",
+      "label": "Progress text",
+      "info": "[count] and [size] are replaced with the numbers.",
+      "default": "[count] of [size] selected"
+    },
+    {
+      "type": "text",
+      "id": "total_text",
+      "label": "Total text",
+      "info": "[total] is the price after the box discount, [original] the price before it.",
+      "default": "Box total: [total]"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Add box to cart"
+    }
+  ]
+}
+{% endschema %}
