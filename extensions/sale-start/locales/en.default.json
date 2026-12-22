@@ -1,0 +1,34 @@
+{
+  "name": "Start sale",
+  "heading": "Start sale",
+  "loading": "Loading selected products…",
+  "summary": {
+    "one": "Prices of {{count}} product will be reduced.",
+    "other": "Prices of {{count}} products will be reduced."
+  },
+  "skipped": {
+    "one": "{{count}} product is already on sale and will be skipped. End its sale on the app page first.",
+    "other": "{{count}} products are already on sale and will be skipped. End their sale on the app page first."
+  },
+  "title": "Sale name",
+  "defaultTitle": "Sale −{{discount}}%",
+  "discount": "Discount",
+  "discountError": "Enter a whole number from {{min}} to {{max}}",
+  "endDate": "End date",
+  "endDateDetails": "Optional. Shown as a countdown on the product page.",
+  "dateError": "Choose today or a later date",
+  "howItWorks": "Current prices become the compare-at prices, so your theme shows them crossed out. They are saved and restored when you end the sale on the app page.",
+  "updating": "Updating prices",
+  "progress": "Updating {{done}} of {{total}}…",
+  "start": "Start sale",
+  "cancel": "Cancel",
+  "done": "Done",
+  "started": {
+    "one": "Sale started for {{count}} product.",
+    "other": "Sale started for {{count}} products."
+  },
+  "failed": {
+    "one": "{{count}} product wasn't changed",
+    "other": "{{count}} products weren't changed"
+  }
+}

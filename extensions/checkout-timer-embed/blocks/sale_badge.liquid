@@ -1,0 +1,82 @@
+{%- liquid
+  assign sale = product.metafields['$app'].sale.value
+  assign ends_at = sale.ends_at.value
+  assign ends_at_seconds = 0
+  assign expired = false
+
+  if ends_at != blank
+    assign ends_at_seconds = ends_at | date: '%s' | plus: 0
+    assign now_seconds = 'now' | date: '%s' | plus: 0
+    if ends_at_seconds <= now_seconds
+      assign expired = true
+    endif
+  endif
+-%}
+
+{%- if sale != blank and expired == false -%}
+  <sale-badge
+    class="sale-badge"
+    style="--sale-badge-background: {{ block.settings.background }}; --sale-badge-color: {{ block.settings.text_color }};"
+    {% if ends_at_seconds > 0 %}
+      ends-at="{{ ends_at_seconds }}"
+      timer-text="{{ block.settings.timer_text | escape }}"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    <span class="sale-badge__discount">
+      {{- block.settings.label | replace: '[discount]', sale.discount.value | escape -}}
+    </span>
+    {%- if ends_at_seconds > 0 -%}
+      <span class="sale-badge__timer" data-sale-timer></span>
+    {%- endif -%}
+  </sale-badge>
+{%- elsif request.design_mode -%}
+  <p class="sale-badge__notice">
+    Sale badge: this product isn't in an active sale. Start one from Products → select products → More actions →
+    Start sale.
+  </p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Sale badge",
+  "target": "section",
+  "javascript": "sale-badge.js",
+  "stylesheet": "sale-badge.css",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shown while the product is in a sale started by Sale Manager."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "info": "[discount] is replaced with the sale percentage.",
+      "default": "−[discount]%"
+    },
+    {
+      "type": "text",
+      "id": "timer_text",
+      "label": "Countdown text",
+      "info": "[time] is replaced with the time left. Hidden when the sale has no end date.",
+      "default": "Ends in [time]"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#d72c0d"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    }
+  ]
+}
+{% endschema %}

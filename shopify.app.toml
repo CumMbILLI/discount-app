@@ -78,5 +78,46 @@ validations.min = 0
 validations.max = 100
 access.admin = "merchant_read_write"
 
+# Sale Manager: one entry per sale started from the product list.
+[metaobjects.app.sale]
+name = "Sale"
+description = "Price sale started by Sale Manager"
+display_name_field = "title"
+access.admin = "merchant_read"
+access.storefront = "public_read"
+
+[metaobjects.app.sale.fields.title]
+name = "Title"
+type = "single_line_text_field"
+required = true
+
+[metaobjects.app.sale.fields.discount]
+name = "Discount (%)"
+type = "number_integer"
+required = true
+validations.min = 1
+validations.max = 90
+
+[metaobjects.app.sale.fields.ends_at]
+name = "Ends at"
+type = "date_time"
+
+[metaobjects.app.sale.fields.products]
+name = "Products"
+type = "list.product_reference"
+
+[product.metafields.app.sale]
+name = "Sale"
+description = "Sale the product is currently in"
+type = "metaobject_reference<$app:sale>"
+access.admin = "merchant_read"
+access.storefront = "public_read"
+
+[product.metafields.app.sale_original_prices]
+name = "Sale: original prices"
+description = "Variant prices before the sale, restored when it ends"
+type = "json"
+access.admin = "merchant_read"
+
 [sidekick]
 extensions_summary = "Read FAQ entries stored in the app"

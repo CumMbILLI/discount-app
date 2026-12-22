@@ -1,0 +1,27 @@
+.sale-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--sale-badge-background, #d72c0d);
+  color: var(--sale-badge-color, #fff);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sale-badge__timer {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.sale-badge__timer:empty {
+  display: none;
+}
+
+.sale-badge__notice {
+  margin: 0;
+  opacity: 0.7;
+}
